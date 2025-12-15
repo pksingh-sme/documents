@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Prompt Metadata Schema",
+  "description": "Schema for validating prompt metadata in the prompt repository",
+  "type": "object",
+  "required": ["id", "name", "version", "template", "role", "owner", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the prompt",
+      "pattern": "^prompt-[a-zA-Z0-9-_]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for the prompt"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the prompt",
+      "pattern": "^v\\d+\\.\\d+(\\.\\d+)?(-[a-zA-Z0-9]+)?$"
+    },
+    "source": {
+      "type": "string",
+      "description": "Source repository/team information"
+    },
+    "template": {
+      "type": "string",
+      "description": "Actual prompt template with variable placeholders"
+    },
+    "role": {
+      "type": "string",
+      "description": "Functional role of the prompt",
+      "enum": ["classification", "summarization", "explanation", "generation", "validation", "other"]
+    },
+    "tests": {
+      "type": "array",
+      "description": "Array of test cases for the prompt",
+      "items": {
+        "type": "object",
+        "required": ["input", "expected_output"],
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "Test input data"
+          },
+          "expected_output": {
+            "type": "string",
+            "description": "Expected output for the test"
+          }
+        }
+      }
+    },
+    "safety_tags": {
+      "type": "array",
+      "description": "Security and compliance tags",
+      "items": {
+        "type": "string",
+        "enum": ["no-PII-output", "restricted-access", "audit-required", "high-risk"]
+      }
+    },
+    "owner": {
+      "type": "string",
+      "description": "Team or individual responsible for the prompt"
+    },
+    "created_at": {
+      "type": "string",
+      "description": "Creation timestamp",
+      "format": "date-time"
+    }
+  }
+}

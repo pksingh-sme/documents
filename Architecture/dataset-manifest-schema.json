@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dataset Manifest Schema",
+  "description": "Schema for dataset manifest files used in training and versioning",
+  "type": "object",
+  "required": ["id", "name", "version", "created_at", "files", "schema"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the dataset"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for the dataset"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the dataset",
+      "pattern": "^v\\d+\\.\\d+(\\.\\d+)?(-[a-zA-Z0-9]+)?$"
+    },
+    "created_at": {
+      "type": "string",
+      "description": "Creation timestamp",
+      "format": "date-time"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the dataset"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Tags for categorizing the dataset",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "Source of the dataset"
+    },
+    "license": {
+      "type": "string",
+      "description": "License information for the dataset"
+    },
+    "size": {
+      "type": "object",
+      "description": "Size information for the dataset",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Number of records in the dataset"
+        },
+        "bytes": {
+          "type": "integer",
+          "description": "Total size in bytes"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "description": "List of files in the dataset",
+      "items": {
+        "type": "object",
+        "required": ["path", "checksum"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path to the file"
+          },
+          "checksum": {
+            "type": "string",
+            "description": "Checksum for file integrity verification"
+          },
+          "size": {
+            "type": "integer",
+            "description": "Size of the file in bytes"
+          }
+        }
+      }
+    },
+    "schema": {
+      "type": "object",
+      "description": "Schema definition for the dataset",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Field name"
+              },
+              "type": {
+                "type": "string",
+                "description": "Field type",
+                "enum": ["string", "integer", "float", "boolean", "datetime", "object", "array"]
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the field"
+              },
+              "nullable": {
+                "type": "boolean",
+                "description": "Whether the field can be null"
+              },
+              "pii": {
+                "type": "boolean",
+                "description": "Whether the field contains PII"
+              },
+              "sample_values": {
+                "type": "array",
+                "description": "Sample values for the field",
+                "items": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Statistical information about the dataset",
+      "properties": {
+        "mean": {
+          "type": "object",
+          "description": "Mean values for numeric fields"
+        },
+        "std": {
+          "type": "object",
+          "description": "Standard deviation for numeric fields"
+        },
+        "min": {
+          "type": "object",
+          "description": "Minimum values for numeric fields"
+        },
+        "max": {
+          "type": "object",
+          "description": "Maximum values for numeric fields"
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "description": "Lineage information for the dataset",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "description": "Source datasets or files",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transformations": {
+          "type": "array",
+          "description": "Transformations applied to create this dataset",
+          "items": {
+            "type": "string"
+          }
+        },
+        "processes": {
+          "type": "array",
+          "description": "Processes used to create this dataset",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
